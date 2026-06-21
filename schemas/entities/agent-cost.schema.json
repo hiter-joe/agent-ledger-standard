@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentledger.org/schemas/entities/agent-cost.schema.json",
+  "title": "ALS Agent Cost",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "cost_id",
+    "subject_ref",
+    "recorded_at",
+    "cost_type",
+    "quantity",
+    "unit"
+  ],
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "cost_id": {
+      "type": "string"
+    },
+    "subject_ref": {
+      "$ref": "#/$defs/ref"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cost_type": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "monetary_amount": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3
+    },
+    "billing_ref": {
+      "type": "string"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
+

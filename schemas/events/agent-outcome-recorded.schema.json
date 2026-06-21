@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentledger.org/schemas/events/agent-outcome-recorded.schema.json",
+  "allOf": [
+    {
+      "$ref": "../als-envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "als.agent.outcome.recorded"
+        },
+        "data": {
+          "$ref": "../entities/agent-outcome.schema.json"
+        }
+      }
+    }
+  ]
+}
+

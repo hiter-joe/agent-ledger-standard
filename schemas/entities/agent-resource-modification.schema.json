@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentledger.org/schemas/entities/agent-resource-modification.schema.json",
+  "title": "ALS Agent Resource Modification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "modification_id",
+    "action_id",
+    "resource",
+    "operation",
+    "occurred_at",
+    "change_summary"
+  ],
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "modification_id": {
+      "type": "string"
+    },
+    "action_id": {
+      "type": "string"
+    },
+    "resource": {
+      "$ref": "#/$defs/resource"
+    },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "create",
+        "update",
+        "delete",
+        "move",
+        "permission_change",
+        "configuration_change"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "change_summary": {
+      "type": "string"
+    },
+    "before_ref": {
+      "type": "string"
+    },
+    "after_ref": {
+      "type": "string"
+    },
+    "content_digest_before": {
+      "type": "string"
+    },
+    "content_digest_after": {
+      "type": "string"
+    },
+    "reviewer_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rollback_ref": {
+      "type": "string"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource_type",
+        "resource_id"
+      ],
+      "properties": {
+        "resource_type": {
+          "type": "string"
+        },
+        "resource_id": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentledger.org/schemas/events/agent-resource-modification-recorded.schema.json",
+  "allOf": [
+    {
+      "$ref": "../als-envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "als.agent.resource_modification.recorded"
+        },
+        "data": {
+          "$ref": "../entities/agent-resource-modification.schema.json"
+        }
+      }
+    }
+  ]
+}

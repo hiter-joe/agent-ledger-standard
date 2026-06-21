@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentledger.org/schemas/entities/agent-session.schema.json",
+  "title": "ALS Agent Session",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "session_id",
+    "agent_id",
+    "started_at",
+    "session_status",
+    "initiator"
+  ],
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "parent_session_id": {
+      "type": "string"
+    },
+    "agent_id": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ended_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "session_status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "completed",
+        "failed",
+        "cancelled",
+        "expired"
+      ]
+    },
+    "initiator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        }
+      }
+    },
+    "tenant_id": {
+      "type": "string"
+    },
+    "workspace_id": {
+      "type": "string"
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "trace_id": {
+          "type": "string"
+        },
+        "root_span_id": {
+          "type": "string"
+        }
+      }
+    },
+    "environment": {
+      "type": "object"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  }
+}
+

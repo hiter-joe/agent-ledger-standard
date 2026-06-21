@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentledger.org/schemas/entities/agent-risk.schema.json",
+  "title": "ALS Agent Risk",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "risk_id",
+    "subject_ref",
+    "risk_level",
+    "risk_category",
+    "assessed_at",
+    "assessor"
+  ],
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "risk_id": {
+      "type": "string"
+    },
+    "subject_ref": {
+      "$ref": "#/$defs/ref"
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": [
+        "informational",
+        "low",
+        "moderate",
+        "high",
+        "critical"
+      ]
+    },
+    "risk_category": {
+      "type": "string"
+    },
+    "assessed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assessor": {
+      "$ref": "#/$defs/ref"
+    },
+    "likelihood": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "impact": {
+      "type": "string"
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "residual_risk_level": {
+      "type": "string"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
+

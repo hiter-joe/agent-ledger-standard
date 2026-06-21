@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentledger.org/schemas/entities/agent-outcome.schema.json",
+  "title": "ALS Agent Outcome",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "outcome_id",
+    "subject_ref",
+    "status",
+    "recorded_at"
+  ],
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "outcome_id": {
+      "type": "string"
+    },
+    "subject_ref": {
+      "$ref": "#/$defs/ref"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "succeeded",
+        "failed",
+        "partial",
+        "cancelled",
+        "blocked",
+        "escalated"
+      ]
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "error_code": {
+      "type": "string"
+    },
+    "rollback_performed": {
+      "type": "boolean"
+    },
+    "quality_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
+

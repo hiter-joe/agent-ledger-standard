@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentledger.org/schemas/entities/agent-approval.schema.json",
+  "title": "ALS Agent Approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "approval_id",
+    "subject_ref",
+    "decision",
+    "decided_at",
+    "decider",
+    "justification"
+  ],
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "approval_id": {
+      "type": "string"
+    },
+    "subject_ref": {
+      "$ref": "#/$defs/ref"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "rejected",
+        "approved_with_conditions",
+        "expired",
+        "revoked"
+      ]
+    },
+    "decided_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "decider": {
+      "$ref": "#/$defs/ref"
+    },
+    "justification": {
+      "type": "string"
+    },
+    "policy_basis": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
+

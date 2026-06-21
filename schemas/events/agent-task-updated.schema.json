@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentledger.org/schemas/events/agent-task-updated.schema.json",
+  "allOf": [
+    {
+      "$ref": "../als-envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "als.agent.task.updated"
+        },
+        "data": {
+          "$ref": "../entities/agent-task.schema.json"
+        }
+      }
+    }
+  ]
+}
