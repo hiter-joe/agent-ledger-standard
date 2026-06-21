@@ -1,0 +1,6 @@
+blank_issues_enabled: true
+contact_links:
+  - name: ALS Governance
+    url: https://github.com/hiter-joe/agent-ledger-standard
+    about: Review repository governance and contribution materials before opening a broad standards proposal.
+
